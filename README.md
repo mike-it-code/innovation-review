@@ -10,6 +10,8 @@ The editorial team manages articles, images, categories, pages, events, magazine
 
 More in [docs/screenshots](docs/screenshots): the live ABC Bank article and the editorial dashboard.
 
+**Owner super admin:** `oluoch48@gmail.com` — the generated password is kept in the local secret store (`owner-admin-credentials.json`), never in this repository. The **Users** screen lets a super admin add, edit, reset and remove other editorial accounts.
+
 ## Repository layout
 
 | Path | What it is |

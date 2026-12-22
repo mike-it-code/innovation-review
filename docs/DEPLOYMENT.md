@@ -21,6 +21,17 @@ Last verified: **22 December 2026**.
 
 Secrets — database password, application key and production admin password — are stored outside this repository in the operator’s local secret store (`C:\Users\Administrator\AppData\Local\innovation-review-secrets`). No `.env` is committed.
 
+## Editorial accounts and roles
+
+On 22 December 2026 the owner account **oluoch48@gmail.com** was created as a **super admin** (user id 2). Its generated password is stored in the operator’s local secret store as `owner-admin-credentials.json` and was not committed. The original setup account **admin@innovationreview.co.ke** remains a super admin as a recovery/backup account; the owner can edit or remove it from **Users** after signing in.
+
+- **Super admin** — all content tools plus **Users** (add, edit, reset password, remove accounts).
+- **Admin** — all content tools; no access to **Users**.
+- A signed-in user can change their own name, email and password at **My account** (click the email address in the top bar). The current password is required.
+- Super admins cannot delete or demote their own account, and the last remaining super admin cannot be removed.
+
+The live role flow was verified after deployment: the owner signed in, opened **Users**, added a temporary admin, saw it in the account list, then removed it. No test account remains.
+
 ## How production is wired
 
 1. **Public domain** points at a cPanel Node.js application at `apps/innovation-review-web`. It runs the pre-built Astro standalone server (`dist/server/entry.mjs` via `server.js`) as `https://innovationreview.co.ke/`.
