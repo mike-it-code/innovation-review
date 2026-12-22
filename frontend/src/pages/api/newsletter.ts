@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
-import process from 'node:process';
 
 export const POST: APIRoute = async ({ request }) => {
-  const base = (process.env.CMS_API_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '');
+  const runtimeEnv = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  const base = (runtimeEnv.CMS_API_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '');
   try {
     const payload = await request.text();
     const response = await fetch(`${base}/newsletter`, {

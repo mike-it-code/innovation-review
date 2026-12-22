@@ -1,5 +1,3 @@
-import process from 'node:process';
-
 export interface Media {
   id: number;
   url: string;
@@ -72,7 +70,8 @@ export interface PageDetail {
 }
 export interface ArticleResponse { article: ArticleDetail; related: Story[] }
 
-const base = (process.env.CMS_API_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '');
+const runtimeEnv = (globalThis as unknown as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+const base = (runtimeEnv.CMS_API_URL || 'http://127.0.0.1:8000/api').replace(/\/$/, '');
 
 async function api<T>(path: string): Promise<T> {
   const response = await fetch(`${base}${path}`, { headers: { Accept: 'application/json' } });
