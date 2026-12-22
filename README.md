@@ -136,7 +136,7 @@ cd ..\frontend
 npm run build             # SSR production build
 ```
 
-The local QA pass also covered Playwright browser flows: admin sign-in, creating and publishing an article with a Quill body and uploaded lead image, saving the special-report HTML without losing key figures/tables/figures, public rendering of the new story, search, newsletter persistence, mobile layouts and accessibility checks.
+The local QA pass also covered Playwright browser flows: admin sign-in, creating and publishing an article with a Quill body and uploaded lead image, saving the special-report HTML without losing key figures/tables/figures, and public rendering of the new story. Production QA also verified search, newsletter signup, a draft article with an uploaded image, and clean deletion afterwards.
 
 ## Deployment
 
