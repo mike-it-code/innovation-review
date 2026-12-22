@@ -1,0 +1,48 @@
+---
+import '../styles/tailwind.css';
+import '../styles/additions.css';
+import type { HomeData } from '../lib/api';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Dialogs from '../components/Dialogs.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  home: HomeData;
+  bodyClass?: string;
+  canonicalPath?: string;
+}
+const { title, description = '', home, bodyClass = '', canonicalPath = Astro.url.pathname } = Astro.props;
+const pageTitle = title.includes('Innovation Review') ? title : `${title} | Innovation Review`;
+const desc = description || home.site.description;
+const canonical = new URL(canonicalPath, Astro.site ?? Astro.url.origin).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#063b23" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="stylesheet" href="/assets/css/fonts-embedded.css" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body id="top" class={bodyClass}>
+    <SiteHeader home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <SiteFooter home={home} />
+    <Dialogs />
+    <script is:inline src="/assets/js/app.js" defer></script>
+  </body>
+</html>

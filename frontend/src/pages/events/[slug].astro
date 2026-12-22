@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEvent, getHome } from '../../lib/api';
+
+const { slug } = Astro.params;
+let event;
+let home;
+try {
+  [event, home] = await Promise.all([getEvent(slug ?? ''), getHome()]);
+} catch {
+  return new Response('Event not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}
+const dateLong = event.starts_at ? new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Nairobi' }).format(new Date(event.starts_at)) : '';
+const endDate = event.ends_at ? new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Nairobi' }).format(new Date(event.ends_at)) : '';
+---
+<BaseLayout title={event.title} description={event.summary ?? ''} home={home} bodyClass="event-page">
+  <article class="article">
+    <header class="article-hero">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li><a href="/events">Events</a></li><li aria-current="page">{event.format || 'Event'}</li></ol></nav>
+        <div class="article-header">
+          <div class="meta-row"><span class="cat cat--enterprise">{event.format || 'Event'}</span><span class="meta-label">{event.city}</span></div>
+          <h1>{event.title}</h1>
+          {event.summary && <p class="article-header__dek">{event.summary}</p>}
+          <div class="article-header__byline"><span><strong>{dateLong}</strong>{endDate ? ` – ${endDate}` : ''}</span></div>
+          {event.registration_url && <div class="about__actions"><a class="btn btn--primary" href={event.registration_url} target="_blank" rel="noopener">Register interest<svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></div>}
+        </div>
+      </div>
+      {event.image && <div class="wrap"><div class="article-hero__media"><img src={event.image.url} width={event.image.width ?? 1200} height={event.image.height ?? 800} alt={event.image.alt} fetchpriority="high" decoding="async" /></div></div>}
+    </header>
+    <div class="article-body-wrap">
+      <div class="wrap article-grid">
+        <div class="article-body">
+          {event.body_html && <Fragment set:html={event.body_html} />}
+          <p><a class="link-arrow" href="/events">Back to all events<svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></p>
+        </div>
+        <aside class="article-aside" aria-label="Event details">
+          <section class="article-aside__block">
+            <h2>Event details</h2>
+            <dl class="event-details">
+              <dt>Date</dt><dd>{dateLong}</dd>
+              {event.ends_at && <><dt>Ends</dt><dd>{endDate}</dd></>}
+              {event.city && <><dt>Location</dt><dd>{event.city}</dd></>}
+              {event.venue && <><dt>Venue</dt><dd>{event.venue}</dd></>}
+              {event.format && <><dt>Format</dt><dd>{event.format}</dd></>}
+            </dl>
+          </section>
+          <div class="article-brief-card">
+            <h2>The Daily Brief</h2>
+            <p>The stories that matter, in your inbox before the market opens.</p>
+            <a class="link-arrow link-arrow--light" href="/#newsletter">Join the list<svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

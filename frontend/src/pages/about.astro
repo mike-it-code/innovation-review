@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getHome, getPage } from '../lib/api';
+
+const [home, page] = await Promise.all([getHome(), getPage('about')]);
+const heroImage = page.hero_image;
+---
+<BaseLayout title={page.meta_title || 'About our work'} description={page.meta_description || page.excerpt || ''} home={home} bodyClass="about-page">
+  <article class="article">
+    <header class="article-hero">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-current="page">About our work</li></ol>
+        </nav>
+        <div class="article-header">
+          <div class="meta-row"><span class="cat cat--ideas">About</span><span class="meta-label">Innovation Review</span></div>
+          <h1>{page.title}</h1>
+          {page.excerpt && <p class="article-header__dek">{page.excerpt}</p>}
+        </div>
+      </div>
+      {heroImage && (
+        <div class="wrap"><div class="article-hero__media"><img src={heroImage.url} width={heroImage.width ?? 1400} height={heroImage.height ?? 900} alt={heroImage.alt} fetchpriority="high" decoding="async" /></div></div>
+      )}
+    </header>
+    <div class="article-body-wrap">
+      <div class="wrap article-grid">
+        <div class="article-body">
+          <Fragment set:html={page.body_html} />
+        </div>
+        <aside class="article-aside" aria-label="More about Innovation Review">
+          <div class="article-brief-card">
+            <h2>The Daily Brief</h2>
+            <p>The stories that matter, in your inbox before the market opens.</p>
+            <a class="link-arrow link-arrow--light" href="/#newsletter">Join the list<svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+          </div>
+          <section class="article-aside__block" aria-labelledby="work-title">
+            <h2 id="work-title">Work with us</h2>
+            <div class="article-aside__related">
+              <a href="/#consultancy">Innovation Review Advisory</a>
+              <a href="/events">Events &amp; convenings</a>
+              <a href="/#contracts">Contracts board</a>
+              <a href={`mailto:${home.site.email}`}>Pitch a story</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

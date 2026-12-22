@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEvents, getHome } from '../../lib/api';
+
+const [home, events] = await Promise.all([getHome(), getEvents()]);
+---
+<BaseLayout title="Events & convenings" description="Where the people making decisions meet the people making things happen." home={home} bodyClass="events-page">
+  <section class="events" aria-labelledby="events-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="meta-label">What’s on</p>
+          <h1 id="events-title" class="section-title">Events &amp; convenings</h1>
+          <p>Where the people making decisions meet the people making things happen.</p>
+        </div>
+        <a class="link-arrow section-head__link" href="/#newsletter">Get the Daily Brief<svg class="icon icon--sm" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+      </div>
+      {events.length === 0 && <p class="events-empty">There are no upcoming events right now. Check back soon.</p>}
+      <div class="events-list events-list--archive">
+        {events.map((event) => (
+          <article class="event-row">
+            <time class="event-row__date" datetime={event.starts_at?.slice(0, 10)}><strong>{event.start_day}</strong><span>{event.start_month}</span></time>
+            <div>
+              <div class="meta-row"><span class="cat cat--enterprise">{event.format || 'Event'}</span></div>
+              <h2><a href={event.url}>{event.title}</a></h2>
+              <p>{event.city}{event.venue ? ` · ${event.venue}` : ''}{event.summary ? ` — ${event.summary}` : ''}</p>
+            </div>
+            <a class="event-row__arrow" href={event.url} aria-label={`View event: ${event.title}`}><svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
