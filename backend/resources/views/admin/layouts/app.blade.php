@@ -22,7 +22,7 @@
             @auth
                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-emerald-50/80">
                     <a href="{{ config('site.frontend_url') }}" target="_blank" rel="noopener" class="underline decoration-white/30 underline-offset-4 transition hover:text-white">View website ↗</a>
-                    <span class="hidden sm:inline">{{ auth()->user()->email }}</span>
+                    <a href="{{ route('admin.account.edit') }}" class="hidden underline decoration-white/30 underline-offset-4 transition hover:text-white sm:inline">{{ auth()->user()->email }}</a>
                     <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
                         <button type="submit" class="rounded-full border border-white/25 px-3 py-1.5 text-xs font-medium text-white transition hover:border-white/60">Sign out</button>
@@ -47,6 +47,9 @@
                         ['admin.settings.index', 'Site text', 'admin.settings.*'],
                         ['admin.subscribers.index', 'Subscribers', 'admin.subscribers.*'],
                     ];
+                    if (auth()->user()->isSuperAdmin()) {
+                        $navItems[] = ['admin.users.index', 'Users', 'admin.users.*'];
+                    }
                 @endphp
                 @foreach ($navItems as [$route, $label, $pattern])
                     <a href="{{ route($route) }}" class="admin-nav-link {{ request()->routeIs($pattern) ? 'is-active' : '' }}" @if(request()->routeIs($pattern)) aria-current="page" @endif>{{ $label }}</a>

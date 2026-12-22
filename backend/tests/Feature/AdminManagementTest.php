@@ -76,4 +76,59 @@ class AdminManagementTest extends TestCase
         ])->assertRedirect();
         $this->assertDatabaseHas('pages', ['slug' => 'about', 'excerpt' => 'Updated excerpt']);
     }
+
+    public function test_only_super_admins_can_manage_editorial_accounts(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin)->get('/admin/users')->assertForbidden();
+        $this->actingAs($admin)->post('/admin/users', [
+            'name' => 'Nope', 'email' => 'nope@example.com', 'role' => 'admin',
+            'password' => 'a-long-password-123', 'password_confirmation' => 'a-long-password-123',
+        ])->assertForbidden();
+
+        $super = User::factory()->create(['role' => 'super_admin']);
+        $this->actingAs($super)->get('/admin/users')->assertOk()->assertSee('Editorial accounts');
+        $this->actingAs($super)->post('/admin/users', [
+            'name' => 'New Editor', 'email' => 'new.editor@example.com', 'role' => 'admin',
+            'password' => 'a-long-password-123', 'password_confirmation' => 'a-long-password-123',
+        ])->assertRedirect('/admin/users');
+
+        $created = User::where('email', 'new.editor@example.com')->firstOrFail();
+        $this->assertSame('admin', $created->role);
+        $this->assertTrue(Hash::check('a-long-password-123', $created->password));
+
+        $this->actingAs($super)->delete(route('admin.users.destroy', $created))->assertRedirect('/admin/users');
+        $this->assertDatabaseMissing('users', ['id' => $created->id]);
+    }
+
+    public function test_a_super_admin_cannot_delete_self_or_demote_themselves(): void
+    {
+        $super = User::factory()->create(['role' => 'super_admin']);
+
+        $this->actingAs($super)->delete(route('admin.users.destroy', $super))->assertSessionHasErrors('user');
+        $this->assertDatabaseHas('users', ['id' => $super->id]);
+
+        $this->actingAs($super)->put(route('admin.users.update', $super), [
+            'name' => $super->name, 'email' => $super->email, 'role' => 'admin',
+            'password' => '', 'password_confirmation' => '',
+        ])->assertSessionHasErrors('role');
+        $this->assertSame('super_admin', $super->fresh()->role);
+    }
+
+    public function test_a_super_admin_can_update_their_own_name_and_password(): void
+    {
+        $super = User::factory()->create(['role' => 'super_admin', 'password' => Hash::make('a-long-password-123')]);
+
+        $this->actingAs($super)->get('/admin/account')->assertOk()->assertSee('My account');
+        $this->actingAs($super)->put('/admin/account', [
+            'name' => 'Owner Name',
+            'email' => $super->email,
+            'current_password' => 'a-long-password-123',
+            'password' => 'new-long-password-456',
+            'password_confirmation' => 'new-long-password-456',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('Owner Name', $super->fresh()->name);
+        $this->assertTrue(Hash::check('new-long-password-456', $super->fresh()->password));
+    }
 }

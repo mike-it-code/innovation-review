@@ -2,6 +2,15 @@
 
 Sign in at the admin URL with the editorial account. The dashboard shows published/draft counts, recently edited articles and upcoming events.
 
+## Roles and accounts
+
+There are two roles:
+
+- **Super admin** — all content tools plus **Users**, where they can add editorial accounts, change roles, reset passwords and remove accounts.
+- **Admin** — all content tools (articles, categories, media, pages, events, magazines, site text and subscribers) but not account management.
+
+Super admins can open **Users → Add an editorial account**, enter a name, email and a temporary password of at least 12 characters. The new person can sign in immediately. A super admin cannot delete their own account, demote themselves, or remove the last remaining super admin. Any signed-in user can change their own name, email and password via their email address in the dark top bar → **My account**; the current password is required to save those changes.
+
 ## Publish a new article
 
 1. **Articles → + New article**.

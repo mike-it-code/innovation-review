@@ -18,7 +18,7 @@ class AdminUserSeeder extends Seeder
 
         User::updateOrCreate(
             ['email' => $email],
-            ['name' => 'Innovation Review Editorial', 'password' => Hash::make($password)]
+            ['name' => 'Innovation Review Editorial', 'password' => Hash::make($password), 'role' => 'super_admin']
         );
     }
 }

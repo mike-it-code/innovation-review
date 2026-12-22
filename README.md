@@ -85,6 +85,7 @@ Astro builds a standalone Node server in `frontend/dist` (`server/entry.mjs` plu
 - **Magazines** — issue metadata, cover lines, cover image, issue PDF and current-issue flag.
 - **Site text** — tagline, short description, homepage section headings/copy, About teaser, newsletter copy and contact details.
 - **Subscribers** — view and remove Daily Brief signups collected by the public form.
+- **Editorial accounts** — super admins can add and remove admins, change roles and reset passwords. Super admins cannot delete their own account, demote themselves or remove the last super admin. Every signed-in user can update their own name, email and password under **My account**.
 
 ### Admin sign-in
 
@@ -130,7 +131,7 @@ Seeded content lives in `backend/database/seeders/data/content.json`; original s
 
 ```powershell
 cd backend
-php artisan test          # 10 feature/unit tests, 69 assertions
+php artisan test          # 13 feature/unit tests, 91 assertions
 
 cd ..\frontend
 npm run build             # SSR production build
