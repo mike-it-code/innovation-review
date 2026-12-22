@@ -6,6 +6,10 @@ The editorial team manages articles, images, categories, pages, events, magazine
 
 **Live:** <https://innovationreview.co.ke> · **Admin:** <https://admin.innovationreview.co.ke/admin/login> · **GitHub:** <https://github.com/mike-it-code/innovation-review>
 
+![Innovation Review live homepage](docs/screenshots/live-home.png)
+
+More in [docs/screenshots](docs/screenshots): the live ABC Bank article and the editorial dashboard.
+
 ## Repository layout
 
 | Path | What it is |
