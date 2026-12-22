@@ -4,6 +4,8 @@ The approved Innovation Review website rebuilt as a production-ready publishing 
 
 The editorial team manages articles, images, categories, pages, events, magazines and homepage placements in the Laravel admin. The public site reads that content server-side from the API.
 
+**Live:** <https://innovationreview.co.ke> · **Admin:** <https://admin.innovationreview.co.ke/admin/login> · **GitHub:** <https://github.com/mike-it-code/innovation-review>
+
 ## Repository layout
 
 | Path | What it is |
